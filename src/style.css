@@ -1,0 +1,414 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   San Valentín - Estilos custom + Tailwind
+   Fondo rosa claro (sin blanco), todo más grande
+   ============================================ */
+
+/* Fondo rosa claro animado - sin blancos */
+body {
+  background: linear-gradient(
+    135deg,
+    #ffd1dc 0%,
+    #ffb6c1 20%,
+    #ffc0cb 40%,
+    #ffb3d9 60%,
+    #ffaec9 80%,
+    #ff9ebb 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Corazones flotantes */
+.heart-float {
+  position: absolute;
+  font-size: 1.75rem;
+  opacity: 0.45;
+  animation: floatHeart 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.heart-float::before {
+  content: '❤';
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translate(0, 100vh) rotate(0deg);
+    opacity: 0;
+  }
+  8% { opacity: 0.45; }
+  92% { opacity: 0.35; }
+  100% {
+    transform: translate(var(--tx), -30px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Escenas */
+.scene {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scene.hidden {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Botón corazón + flecha: tamaño fijo para que siempre se vea y sea clicable */
+.heart-arrow-wrap {
+  display: block;
+  position: relative;
+  line-height: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.heart-arrow-wrap:active {
+  transform: scale(0.96);
+}
+
+.heart-main {
+  width: 14rem;
+  height: 14rem;
+  display: block;
+  position: relative;
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.heart-main svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 20px rgba(233, 30, 99, 0.4));
+}
+
+.heart-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  max-width: 20rem;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  pointer-events: none;
+}
+
+.heart-arrow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .heart-main {
+    width: 18rem;
+    height: 18rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .heart-main {
+    width: 20rem;
+    height: 20rem;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.08); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.06); }
+  70% { transform: scale(1); }
+}
+
+/* Flor: tamaño fijo para que siempre se vea (como el corazón) */
+.flower-container {
+  display: block;
+  position: relative;
+  line-height: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  margin: 1rem 0;
+}
+
+.flower-container:active {
+  transform: scale(0.96);
+}
+
+.flower-enter {
+  width: 12.5rem;   /* 200px */
+  height: 12.5rem;
+  display: block;
+  position: relative;
+  animation: flowerGrow 0.9s ease-out forwards;
+  transform-origin: center bottom;
+}
+
+.flower-enter svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 20px rgba(233, 30, 99, 0.35));
+}
+
+@keyframes flowerGrow {
+  from {
+    opacity: 0;
+    transform: scale(0.2) translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.flower-sway {
+  animation: flowerSway 4s ease-in-out infinite;
+}
+
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@media (min-width: 640px) {
+  .flower-enter {
+    width: 16rem;   /* 256px */
+    height: 16rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .flower-enter {
+    width: 18rem;   /* 288px */
+    height: 18rem;
+  }
+}
+
+/* Modal carta */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(139, 41, 66, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  animation: cardPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-origin: center;
+}
+
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Carta estilo ejemplo: rosa claro, borde brillante, corazones decorativos */
+.card-paper {
+  position: relative;
+  background: #e5a0b5;
+  border-radius: 1.25rem;
+  padding: 2rem 1.5rem 2.25rem;
+  min-height: 280px;
+  max-width: 340px;
+  width: 100%;
+  box-shadow:
+    0 0 0 4px rgba(255, 105, 180, 0.5),
+    0 0 20px 4px rgba(255, 20, 147, 0.4),
+    0 0 40px 8px rgba(233, 30, 99, 0.25),
+    0 8px 32px rgba(139, 41, 66, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Corazones decorativos sobre la carta (posiciones desde JS) */
+.card-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.card-heart-dot {
+  position: absolute;
+  font-size: 0.9rem;
+  color: #d86b8a;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  opacity: 0.95;
+}
+
+.card-message-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 0.5rem 0;
+  text-align: center;
+}
+
+.card-message {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.35;
+  color: #fff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    1px 1px 0 rgba(0, 0, 0, 0.5),
+    -1px -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.card-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #8b2942;
+  font-size: 1.35rem;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.card-close:hover {
+  background: #fff;
+}
+
+.card-close:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 480px) {
+  .card-paper {
+    min-height: 300px;
+    padding: 2.5rem 1.75rem 2.5rem;
+    border-radius: 1.5rem;
+  }
+  .card-message {
+    font-size: 2rem;
+  }
+  .card-heart-dot {
+    font-size: 1rem;
+  }
+}
+
+/* Texto que pulsa */
+.pulse-soft {
+  animation: pulseSoft 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.03); }
+}
+
+/* Textos "Tocá aquí" y "Tocá la flor" - siempre visibles y bonitos */
+.prompt-toca,
+.prompt-flor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #8b2942;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+}
+
+.scene-1 .prompt-toca {
+  margin-bottom: 2rem;
+}
+
+.scene-2 .title-valentin {
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: center;
+  color: #8b2942;
+  text-shadow: 0 2px 6px rgba(255, 255, 255, 0.9);
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+  max-width: 20rem;
+}
+
+.scene-2 .prompt-flor {
+  margin-top: 2rem;
+  margin-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .prompt-toca,
+  .prompt-flor {
+    font-size: 1.75rem;
+  }
+  .scene-2 .title-valentin {
+    font-size: 2.25rem;
+    max-width: 24rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .prompt-toca,
+  .prompt-flor {
+    font-size: 2rem;
+  }
+  .scene-2 .title-valentin {
+    font-size: 2.5rem;
+    max-width: 28rem;
+  }
+}
